@@ -1,0 +1,15 @@
+enviar_relatorio_manual_wpp:
+  alias: "Enviar Relatório Manual WhatsApp"
+  icon: mdi:whatsapp
+  sequence:
+    - service: rest_command.enviar_whatsapp
+      data:
+        numero: "<number of your wpp>"
+        mensagem: >
+          📊 *Relatório Solicitado Manualmente*
+          
+          🌡️ *Temperatura:* {{ states('sensor.esp_project_temperatura_interna') }}°C
+          📶 *Sinal Wi-Fi:* {{ states('sensor.esp_project_sinal_wi_fi') }} dBm
+          ⏱️ *Uptime:* {{ (states('sensor.esp_project_tempo_de_atividade') | float / 60) | round(1) }} min
+          
+          _Disparado via Dashboard às {{ now().strftime('%H:%M:%S') }}_

@@ -1,0 +1,41 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+
+# --- INFLUXDB ---
+influxdb:
+  api_version: 1
+  # change the host address
+  host: 000.000.000.000.
+  port: 8086
+  database: esp-project
+  username: admin
+  password: admin
+  max_retries: 5
+  include:
+   entities:
+     - sensor.esp_project_sinal_wi_fi
+     - sensor.esp_project_tempo_de_atividade
+     - sensor.esp_project_temperatura_interna
+
+
+rest_command:
+  enviar_whatsapp:
+    url: "http://<host_ip>:3000/enviar-alerta" 
+    method: POST
+    headers:
+      content-type: "application/json"
+    payload: >
+      {{
+        {
+          "numero": numero,
+          "mensagem": mensagem
+        } | to_json
+      }}
